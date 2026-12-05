@@ -1,7 +1,10 @@
-import { Link, useLoaderData } from 'react-router-dom';
+import { Link, useLoaderData } from 'react-router';
+import { loadAllCaseStudiesRouteData } from '../../utils/caseload.js';
 import './CaseStudiesPage.css';
 
 const BASE_PATH = '/case-studies';
+
+export const loader = loadAllCaseStudiesRouteData;
 
 export default function CaseStudiesPage() {
   const caseStudies = useLoaderData() ?? [];

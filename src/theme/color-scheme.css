@@ -39,6 +39,11 @@
   --color-story-btn: #3d3d3d;
 }
 
+body {
+  margin: 0;
+  background-color: var(--color-bg-os);
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     --color-bg-os: #ffffff;
