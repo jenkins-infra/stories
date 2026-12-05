@@ -40,7 +40,7 @@ React Router pre-renders the site, including every user story and case study:
 npm run build
 ```
 
-The generated site is available in `dist/client`. To preview it locally:
+The generated site is available in `build/client`. To preview it locally:
 
 ```bash
 npm run preview

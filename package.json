@@ -8,7 +8,7 @@
     "build": "react-router build",
     "lint": "eslint . && yamllint src/user-story/**/index.yaml && node src/story-schema/schema-validate.js",
     "validate:stories": "node src/story-schema/schema-validate.js",
-    "preview": "vite preview --outDir dist/client",
+    "preview": "vite preview --outDir build/client",
     "format": "prettier . --write",
     "format:check": "prettier . --check"
   },

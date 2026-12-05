@@ -7,7 +7,7 @@ def commonCustomEnvs = [
 ]
 
 buildWebsite([
-  deployFolder: 'dist/client',
+  deployFolder: 'build/client',
   customEnvsDevelopment: commonCustomEnvs,
   customEnvsProduction: commonCustomEnvs,
 ])

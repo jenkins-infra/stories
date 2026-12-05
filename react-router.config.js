@@ -14,7 +14,7 @@ const getDirectoryNames = relativePath =>
 
 export default {
   appDirectory: 'src',
-  buildDirectory: 'dist',
+  buildDirectory: 'build',
   ssr: false,
   async prerender({ getStaticPaths }) {
     const storyPaths = getDirectoryNames('src/user-story').map(

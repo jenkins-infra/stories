@@ -25,7 +25,7 @@ export default defineConfig({
     Sitemap({
       hostname: 'https://stories.jenkins.io',
       dynamicRoutes,
-      outDir: path.resolve('dist/client'),
+      outDir: path.resolve('build/client'),
       readable: true,
 
       priority: {
