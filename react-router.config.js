@@ -14,7 +14,7 @@ const getDirectoryNames = relativePath =>
 
 export default {
   appDirectory: 'src',
-  buildDirectory: 'build',
+  buildDirectory: 'dist',
   ssr: false,
   async prerender({ getStaticPaths }) {
     const storyPaths = getDirectoryNames('src/user-story').map(
@@ -25,5 +25,22 @@ export default {
     );
 
     return [...getStaticPaths(), ...storyPaths, ...caseStudyPaths];
+  },
+  async buildEnd() {
+    const outputDirectory = path.join(rootDirectory, 'dist');
+    const clientDirectory = path.join(outputDirectory, 'client');
+
+    for (const entry of await fs.promises.readdir(clientDirectory)) {
+      await fs.promises.rename(
+        path.join(clientDirectory, entry),
+        path.join(outputDirectory, entry),
+      );
+    }
+
+    await fs.promises.rm(clientDirectory, { recursive: true });
+    await fs.promises.rm(path.join(outputDirectory, 'server'), {
+      recursive: true,
+      force: true,
+    });
   },
 };
