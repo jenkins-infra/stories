@@ -1,8 +1,3 @@
-body {
-  margin: 0;
-  background-color: var(--color-bg-os);
-}
-
 .hero-section {
   display: flex;
   align-items: center;
