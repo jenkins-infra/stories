@@ -1,13 +1,14 @@
 import StoryMap from '../../components/map/StoryMap.jsx';
-import { Head } from 'vite-react-ssg';
+import { getPageMeta } from '../../utils/meta.js';
 import 'leaflet/dist/leaflet.css';
+
+export function meta() {
+  return getPageMeta([{ title: 'Jenkins User Stories - Map' }]);
+}
 
 const MapPage = () => {
   return (
     <>
-      <Head>
-        <title>Jenkins User Stories - Map</title>
-      </Head>
       <StoryMap />
     </>
   );

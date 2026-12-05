@@ -1,5 +1,18 @@
-import { Link, useLoaderData } from 'react-router-dom';
+import { Link, useLoaderData } from 'react-router';
+import { loadCaseStudyRouteData } from '../../utils/caseload.js';
+import { getPageMeta } from '../../utils/meta.js';
+import NotFound from '../not-found-page/NotFoundPage.jsx';
 import './CaseStudyPage.css';
+
+export const loader = loadCaseStudyRouteData;
+
+export function ErrorBoundary() {
+  return <NotFound />;
+}
+
+export function meta({ data }) {
+  return getPageMeta([{ title: data?.title ?? 'Case Study' }]);
+}
 
 export default function CaseStudyPage() {
   const data = useLoaderData();

@@ -1,4 +1,4 @@
-import { Outlet, useLocation, useMatches } from 'react-router-dom';
+import { Outlet, useLocation, useMatches } from 'react-router';
 import { useEffect } from 'react';
 import JioNavbar from './JioNavbar';
 import JioFooter from './JioFooter';
