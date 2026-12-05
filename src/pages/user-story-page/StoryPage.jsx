@@ -1,9 +1,38 @@
-import { Link, useLoaderData } from 'react-router-dom';
-import { Head } from 'vite-react-ssg';
+import { Link, useLoaderData } from 'react-router';
+import { loadUserStoryRouteData } from '../../utils/storyload.js';
+import { getPageMeta } from '../../utils/meta.js';
+import NotFound from '../not-found-page/NotFoundPage.jsx';
 import Testimonial from '../../components/testimonial/Testimonial.jsx';
 import './StoryPage.css';
 
 const BASE_URL = 'https://stories.jenkins.io';
+
+export const loader = loadUserStoryRouteData;
+
+export function ErrorBoundary() {
+  return <NotFound />;
+}
+
+export function meta({ data }) {
+  const story = data?.story ?? {};
+  const pageTitle = story.title ?? data?.title ?? 'Jenkins User Story';
+  const tagLine = story.tag_line ?? data?.tag_line ?? '';
+  const image = data?.image
+    ? `${BASE_URL}${data.image}`
+    : `${BASE_URL}/opengraph.png`;
+
+  return getPageMeta([
+    { title: pageTitle },
+    { name: 'description', content: tagLine },
+    { property: 'og:title', content: pageTitle },
+    { property: 'og:description', content: tagLine },
+    { property: 'og:image', content: image },
+    {
+      property: 'og:url',
+      content: `${BASE_URL}/user-story/${data?.slug ?? ''}`,
+    },
+  ]);
+}
 
 const titles = {
   build_tools: 'Build Tools',
@@ -69,19 +98,9 @@ export default function StoryPage() {
   const quoteImage = data?.quoteImage ?? null;
   const hasTestimonial = Boolean(testimonial?.content && testimonial?.from);
   const pageTitle = story.title ?? data?.title ?? 'Jenkins User Story';
-  const ogImage = storyImageSrc ? `${BASE_URL}${storyImageSrc}` : `${BASE_URL}/opengraph.png`;
-  const ogUrl = `${BASE_URL}/user-story/${data?.slug ?? ''}`;
 
   return (
     <>
-      <Head>
-        <title>{pageTitle}</title>
-        <meta name="description" content={tagLine ?? ''} />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={tagLine ?? ''} />
-        <meta property="og:image" content={ogImage} />
-        <meta property="og:url" content={ogUrl} />
-      </Head>
       <div className="story-navigation">
         {data?.prev && (
           <Link to={`/user-story/${data.prev.slug}`} className="story-link">

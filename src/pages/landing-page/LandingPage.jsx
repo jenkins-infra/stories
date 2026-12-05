@@ -1,7 +1,12 @@
-import { Link, useLoaderData } from 'react-router-dom';
+import { Link, useLoaderData } from 'react-router';
 import './LandingPage.css';
 import mascotImage from '../../assets/Images/hero.png';
 import mascotWorld from '../../assets/Images/jenkins-world.png';
+import { loadAllStoriesRouteData } from '../../utils/storyload.js';
+
+export async function loader() {
+  return { stories: await loadAllStoriesRouteData() };
+}
 
 export default function HeroSection() {
   const { stories } = useLoaderData();
@@ -38,9 +43,9 @@ export default function HeroSection() {
               Share your story
             </a>
 
-            <a href="/all" className="hero-btn">
+            <Link to="/all" className="hero-btn">
               Read all stories
-            </a>
+            </Link>
           </div>
         </div>
       </section>

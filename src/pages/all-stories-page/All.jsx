@@ -1,9 +1,12 @@
-import { useLoaderData } from 'react-router-dom';
+import { useLoaderData } from 'react-router';
 import React from 'react';
 import Fuse from 'fuse.js';
 import UserStoryCard from '../../components/user-story-card/UserStoryCard.jsx';
 import jenkinsButler from '../../assets/Images/jenkins.svg';
+import { loadAllStoriesRouteData } from '../../utils/storyload.js';
 import './All.css';
+
+export const loader = loadAllStoriesRouteData;
 
 const Modal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;

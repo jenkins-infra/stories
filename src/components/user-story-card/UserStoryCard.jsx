@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import './UserStoryCard.css';
 
 function UserStoryCard({ slug, image, title, date, tag_line, body_content }) {

@@ -1,13 +1,14 @@
 import './NotFoundPage.css';
 import FireImage from '../../assets/Images/fire-jenkins.svg';
+import { getPageMeta } from '../../utils/meta.js';
+
+export function meta() {
+  return getPageMeta([{ title: 'Page not found' }]);
+}
 
 const NotFoundPage = () => {
-  const title = 'Page not found';
-
   return (
     <>
-      <title>{title}</title>
-
       <main className="page">
         <img src={FireImage} alt="Jenkins on fire logo" className="image" />
 

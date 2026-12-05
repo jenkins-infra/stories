@@ -32,6 +32,20 @@ The application should now be running locally.
 
 Open `http://localhost:5173` on your browser to see the result
 
+### Build the static site
+
+React Router pre-renders the site, including every user story and case study:
+
+```bash
+npm run build
+```
+
+The generated site is available in `dist/client`. To preview it locally:
+
+```bash
+npm run preview
+```
+
 ## Code Quality Tools
 
 ### Formatting

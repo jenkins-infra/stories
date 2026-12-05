@@ -1,23 +1,31 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { reactRouter } from '@react-router/dev/vite';
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 import Sitemap from 'vite-plugin-sitemap';
 
 const storyDir = path.resolve('src/user-story');
+const caseStudyDir = path.resolve('src/case-studies');
 
-const dynamicRoutes = fs
-  .readdirSync(storyDir, { withFileTypes: true })
-  .filter(entry => entry.isDirectory())
-  .map(entry => `/user-story/${entry.name}/`);
+const getDynamicRoutes = directory =>
+  fs
+    .readdirSync(directory, { withFileTypes: true })
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name);
+
+const dynamicRoutes = [
+  ...getDynamicRoutes(storyDir).map(slug => `/user-story/${slug}`),
+  ...getDynamicRoutes(caseStudyDir).map(slug => `/case-studies/${slug}`),
+];
 
 export default defineConfig({
   plugins: [
-    react(),
+    reactRouter(),
     Sitemap({
       hostname: 'https://stories.jenkins.io',
       dynamicRoutes,
+      outDir: path.resolve('dist/client'),
       readable: true,
 
       priority: {
