@@ -30,6 +30,15 @@ export default {
     const outputDirectory = path.join(rootDirectory, 'dist');
     const clientDirectory = path.join(outputDirectory, 'client');
 
+    for (const entry of await fs.promises.readdir(outputDirectory)) {
+      if (entry === 'client' || entry === 'server') continue;
+
+      await fs.promises.rm(path.join(outputDirectory, entry), {
+        recursive: true,
+        force: true,
+      });
+    }
+
     for (const entry of await fs.promises.readdir(clientDirectory)) {
       await fs.promises.rename(
         path.join(clientDirectory, entry),
