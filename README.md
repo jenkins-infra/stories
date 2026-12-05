@@ -1,6 +1,13 @@
 # Jenkins User Stories
 
-This is a platform that showcases real-world success stories from organizations and teams using Jenkins. It highlights how Jenkins is used for CI/CD, automation, scalability, and software delivery across different industries, helping the community learn from practical use cases and engineering experiences.
+Previously known as Jenkins is the way. This is a platform that showcases real-world success stories from organizations and teams using Jenkins. It highlights how Jenkins is used for CI/CD, automation, scalability, and software delivery across different industries, helping the community learn from practical use cases and engineering experiences.
+
+## Development Setup
+
+### System Requirements
+
+- Requires Node.js (see .tool-versions for the exact version; CI uses the version from packer-images agents)
+- npm (Node Package Manager)
 
 ## Getting Started
 
@@ -31,6 +38,20 @@ npm run dev
 The application should now be running locally.
 
 Open `http://localhost:5173` on your browser to see the result
+
+### Build the static site
+
+React Router pre-renders the site, including every user story and case study:
+
+```bash
+npm run build
+```
+
+The generated site is available in `dist`. To preview it locally:
+
+```bash
+npm run preview
+```
 
 ## Code Quality Tools
 
