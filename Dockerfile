@@ -1,5 +1,5 @@
 # TODO: track version with updatecli - ref. https://github.com/jenkins-infra/jenkins-infra/blob/efe90908529525bb3c9e61c2eb920ada3b968f1a/updatecli/updatecli.d/jenkinscontroller-tools-maven.yaml#L17-L22
-FROM jenkinsciinfra/jenkins-agent-ubuntu-22.04:2.118.0
+FROM jenkinsciinfra/jenkins-agent-ubuntu-22.04:2.161.0
 
 USER root
 
