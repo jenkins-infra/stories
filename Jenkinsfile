@@ -4,6 +4,9 @@ def commonCustomEnvs = [
   'GATSBY_INTERNAL_CACHE_DIR=.cache',
   'GATSBY_TELEMETRY_DISABLED=1',
   'NODE_OPTIONS=--no-warnings',
+  // Amount of available vCPUs, to avoid OOM - https://www.gatsbyjs.com/docs/how-to/performance/resolving-out-of-memory-issues/#try-reducing-the-number-of-cores
+  // https://github.com/jenkins-infra/jenkins-infra/tree/production/hieradata/clients/controller.ci.jenkins.io.yaml#L327
+  'GATSBY_CPU_COUNT=2',
 ]
 
 buildWebsite([
