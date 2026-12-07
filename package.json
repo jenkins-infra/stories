@@ -13,14 +13,15 @@
     "build": "gatsby build",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
-    "lint": "eslint .",
+    "lint": "eslint --format checkstyle | tee -a eslint.xml",
+    "lint-local": "eslint .",
     "lint:fix": "eslint --fix .",
     "format": "prettier --write \"src/**/*.{css,js,jsx,json}\"",
     "format-check": "prettier --check \"src/**/*.{css,js,jsx,json}\""
   },
   "dependencies": {
     "cheerio": "^1.1.2",
-    "decap-cms": "3.10.0",
+    "decap-cms": "3.18.0",
     "decap-cms-app": "3.6.4",
     "eslint-config-react-app": "^7.0.1",
     "gatsby": "^5.15.0",
@@ -33,7 +34,7 @@
     "gatsby-source-filesystem": "^5.15.0",
     "gatsby-transformer-remark": "^6.15.0",
     "gatsby-transformer-sharp": "^5.15.0",
-    "graphql": "16.12.0",
+    "graphql": "16.15.0",
     "hash-wasm": "^4.12.0",
     "js-search": "^2.0.1",
     "leaflet": "^1.7.1",
@@ -61,10 +62,10 @@
     "prettier": "^3.4.2"
   },
   "resolutions": {
-    "graphql": "16.12.0"
+    "graphql": "16.15.0"
   },
   "overrides": {
-    "graphql": "16.12.0",
+    "graphql": "16.15.0",
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "sharp": "^0.35.3"
   },
