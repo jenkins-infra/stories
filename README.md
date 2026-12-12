@@ -1,24 +1,6 @@
 # Jenkins User Stories
 
-Previously known as Jenkins is the way. This project showcases real-world Jenkins user stories.
-
-## Deployment
-
-### Deployment Workflow (to be done by Infra or a maintainer)
-
-* Builds are done on `ci.infra.jenkins.io` (VPN needed)
-* Successful builds on main branch deploy to netlify
-* Netlify site is fronted by fastly
-
-
-For historical record, the admin portal can be reached via https://stories.jenkins.io/admin/
-
-## Development Setup
-
-### System Requirements
-
-* Node.js 24.15 (CI uses the version provided by packer-images agents)
-* npm (Node Package Manager)
+This is a platform that showcases real-world success stories from organizations and teams using Jenkins. It highlights how Jenkins is used for CI/CD, automation, scalability, and software delivery across different industries, helping the community learn from practical use cases and engineering experiences.
 
 ## Getting Started
 
@@ -28,25 +10,41 @@ First, fork the repository and clone it.
 git clone <url-from-github>
 ```
 
-Change Directory
+### Change Directory
 
 ```bash
 cd stories
 ```
 
-Install Dependencies
+### Install Dependencies
 
 ```bash
 npm ci
 ```
 
-Run the development server:
+### Run the development server:
 
 ```bash
-npm run develop
+npm run dev
 ```
 
-Open [http://localhost:8000](http://localhost:8000) on your browser to see the result
+The application should now be running locally.
+
+Open `http://localhost:5173` on your browser to see the result
+
+### Build the static site
+
+React Router pre-renders the site, including every user story and case study:
+
+```bash
+npm run build
+```
+
+The generated site is available in `dist`. To preview it locally:
+
+```bash
+npm run preview
+```
 
 ## Code Quality Tools
 
@@ -57,6 +55,15 @@ Ensure consistent code style:
 ```bash
 npm run format
 ```
+
+## Linting and Story Validation
+
+Run ESLint, YAML linting, and story-schema validation. These checks must pass in CI.
+
+```bash
+npm run lint
+```
+
 
 ## Contributing Guidelines
 
@@ -73,4 +80,3 @@ npm run format
 5. Add your changes to staging area and commit your changes
 6. Push your changes to GitHub
 7. Submit a pull request
-

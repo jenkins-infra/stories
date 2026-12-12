@@ -1,13 +1,14 @@
 ---
 metadata:
   title: Mexico-based DevOps engineer saves time and money for international clients.
-  organization: Tiempo Development, <https://www.tiempodev.com>
+  organization: "Tiempo Development"
+  company_website: "https://www.tiempodev.com"
   industries:
     - Fintech
   programming_languages:
     - Ruby
   platforms:
-    - ": Docker or Kubernetes"
+    - Docker or Kubernetes
     - Linux
   version_control_systems:
     - GitHub

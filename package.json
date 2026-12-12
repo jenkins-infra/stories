@@ -1,75 +1,45 @@
 {
-  "name": "stories-jenkins.io",
-  "version": "1.0.0",
+  "name": "stories",
   "private": true,
-  "description": "Jenkins is the way",
-  "author": "Gavin Mogan",
-  "keywords": [
-    "gatsby"
-  ],
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "develop": "gatsby develop",
-    "start": "gatsby develop",
-    "build": "gatsby build",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "lint": "eslint --format checkstyle | tee -a eslint.xml",
-    "lint-local": "eslint .",
-    "lint:fix": "eslint --fix .",
-    "format": "prettier --write \"src/**/*.{css,js,jsx,json}\"",
-    "format-check": "prettier --check \"src/**/*.{css,js,jsx,json}\""
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "lint": "eslint . && yamllint src/user-story/**/index.yaml && node src/story-schema/schema-validate.js",
+    "validate:stories": "node src/story-schema/schema-validate.js",
+    "preview": "vite preview --outDir dist",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
   },
   "dependencies": {
-    "cheerio": "^1.1.2",
-    "decap-cms": "3.18.0",
-    "decap-cms-app": "3.6.4",
-    "eslint-config-react-app": "^7.0.1",
-    "gatsby": "^5.15.0",
-    "gatsby-plugin-decap-cms": "^4.0.4",
-    "gatsby-plugin-extract-schema": "^0.2.2",
-    "gatsby-plugin-image": "^3.15.0",
-    "gatsby-plugin-sharp": "^5.16.0",
-    "gatsby-plugin-sitemap": "^6.15.0",
-    "gatsby-remark-images": "^7.15.0",
-    "gatsby-source-filesystem": "^5.15.0",
-    "gatsby-transformer-remark": "^6.15.0",
-    "gatsby-transformer-sharp": "^5.15.0",
-    "graphql": "16.15.0",
-    "hash-wasm": "^4.12.0",
-    "js-search": "^2.0.1",
-    "leaflet": "^1.7.1",
-    "leaflet.markercluster": "^1.5.3",
+    "@react-router/node": "^7.18.7",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "fuse.js": "^7.5.0",
+    "isbot": "^5",
+    "js-yaml": "^4.2.0",
+    "leaflet": "^1.9.4",
     "prop-types": "^15.8.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-helmet": "^6.1.0",
-    "react-immutable-proptypes": "^2.2.0",
-    "react-leaflet": "^4.2.1",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router": "^7.0.0",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
-    "sharp": "^0.35.3",
-    "truncate": "^3.0.0",
-    "yaml": "^2.0.1"
+    "yaml-lint": "^1.7.0"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.25.9",
-    "@jenkinsci/gatsby-plugin-jenkins-layout": "^1.7.0",
-    "baseline-browser-mapping": "^2.9.19",
-    "eslint": "^8.57.1",
-    "eslint-plugin-import": "^2.31.0",
-    "eslint-plugin-promise": "^7.2.1",
-    "eslint-plugin-react": "^7.37.2",
-    "prettier": "^3.4.2"
-  },
-  "resolutions": {
-    "graphql": "16.15.0"
-  },
-  "overrides": {
-    "graphql": "16.15.0",
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "sharp": "^0.35.3"
-  },
-  "optionalDependencies": {
-    "@parcel/watcher": "^2.5.1"
+    "@eslint/js": "^10.0.1",
+    "@react-router/dev": "^7.0.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^10.3.0",
+    "eslint-formatter-checkstyle": "^9.0.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "prettier": "^3.8.4",
+    "vite": "^7.1.12",
+    "vite-plugin-sitemap": "^0.8.2"
   }
 }
