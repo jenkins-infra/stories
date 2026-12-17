@@ -5,7 +5,15 @@ import mascotWorld from '../../assets/Images/jenkins-world.png';
 import { loadAllStoriesRouteData } from '../../utils/storyload.js';
 
 export async function loader() {
-  return { stories: await loadAllStoriesRouteData() };
+  const stories = await loadAllStoriesRouteData();
+  return {
+    stories: stories.slice(0, 5).map(({ slug, title, tag_line, image }) => ({
+      slug,
+      title,
+      tag_line,
+      image,
+    })),
+  };
 }
 
 export default function HeroSection() {

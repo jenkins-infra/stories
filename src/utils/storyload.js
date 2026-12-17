@@ -8,7 +8,7 @@ const storyFiles = import.meta.glob('../user-story/**/index.yaml', {
 });
 
 const allImages = import.meta.glob(
-  '../user-story/**/*.{png,jpg,jpeg,webp,svg}',
+  '../user-story/**/*.{png,jpg,jpeg,webp,svg,gif,avif}',
   {
     eager: true,
     import: 'default',
@@ -57,6 +57,7 @@ const getStoryRaw = async slug => {
 };
 
 const getStoryImage = (slug, yamlImageFilename) => {
+  if (yamlImageFilename?.startsWith('/')) return yamlImageFilename;
   const folderPrefix = `../user-story/${slug}/`;
 
   const entry = Object.entries(allImages).filter(
@@ -122,7 +123,12 @@ const loadCardSlim = async slug => {
     title: data.title ?? data.metadata?.title ?? slug,
     date: (data.date?.toISOString?.() ?? String(data.date ?? '')).split('T')[0],
     tag_line: data.tag_line ?? '',
-    body_content: data.body_content ?? {},
+    body_content: {
+      ...(data.body_content ?? {}),
+      paragraphs: Array.isArray(data.body_content?.paragraphs)
+        ? await Promise.all(data.body_content.paragraphs.map(mdToHtml))
+        : [],
+    },
     image: getStoryImage(slug, data.image ?? null),
   };
 };

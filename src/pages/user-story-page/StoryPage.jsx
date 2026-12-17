@@ -151,7 +151,12 @@ const formatValue = value => {
   if (value == null) return null;
 
   if (Array.isArray(value)) {
-    return value.join(', ');
+    return value.map((item, index) => (
+      <span key={index}>
+        {index > 0 && ', '}
+        {formatValue(item)}
+      </span>
+    ));
   }
 
   if (typeof value === 'object') {
