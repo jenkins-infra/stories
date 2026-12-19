@@ -79,7 +79,11 @@ const StoryMap = () => {
   useEffect(() => {
     if (status !== 'ready' || mapInstanceRef.current) return;
 
+    let cancelled = false;
+
     import('leaflet').then(L => {
+      if (cancelled) return;
+
       const map = L.map(mapRef.current, {
         maxBounds: [
           [-90, -180],
@@ -120,6 +124,7 @@ const StoryMap = () => {
     });
 
     return () => {
+      cancelled = true;
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
