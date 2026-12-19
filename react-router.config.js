@@ -51,5 +51,20 @@ export default {
       recursive: true,
       force: true,
     });
+
+    const redirectsPath = path.join(outputDirectory, '_redirects');
+    const fallback = await fs.promises.readFile(redirectsPath, 'utf8');
+    const legacyPrefix = 'jenkins-is-the-way-';
+    const legacyRedirects = getDirectoryNames('src/user-story')
+      .filter(slug => !slug.startsWith(legacyPrefix))
+      .map(slug => {
+        const encodedSlug = encodeURIComponent(slug);
+        return `/user-story/${legacyPrefix}${encodedSlug}/ /user-story/${encodedSlug}/ 301`;
+      });
+
+    await fs.promises.writeFile(
+      redirectsPath,
+      [...legacyRedirects, fallback].join('\n'),
+    );
   },
 };
