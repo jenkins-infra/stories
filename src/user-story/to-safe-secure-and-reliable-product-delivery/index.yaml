@@ -2,7 +2,8 @@
 metadata:
   title: Fintech innovator leans on Jenkins to provide precise build details,
     including all metadata.
-  organization: Finastra, <https://www.finastra.com/>
+  organization: Finastra
+  company_website: "https://www.finastra.com/"
   industries:
     - Financial Services content management
   programming_languages:
@@ -10,7 +11,7 @@ metadata:
     - Java
     - Node.js
   platforms:
-    - ": Docker or Kubernetes"
+    - Docker or Kubernetes
     - Linux
     - Windows
   version_control_systems:
