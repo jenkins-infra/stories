@@ -58,6 +58,7 @@ const StoryMap = () => {
 
   const [status, setStatus] = useState('loading');
   const [stories, setStories] = useState([]);
+  const [readyMap, setReadyMap] = useState(null);
 
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [selectedIndustry, setSelectedIndustry] = useState(null);
@@ -121,6 +122,7 @@ const StoryMap = () => {
       });
 
       mapInstanceRef.current = map;
+      setReadyMap(map);
     });
 
     return () => {
@@ -169,21 +171,21 @@ const StoryMap = () => {
   }, [stories, selectedCountry, selectedIndustry, searchQuery]);
 
   useEffect(() => {
-    if (!mapInstanceRef.current) return;
+    if (!readyMap || readyMap !== mapInstanceRef.current) return;
 
     const filteredSlugs = new Set(filteredStories.map(s => s.slug));
     markersRef.current.forEach(({ marker, story }) => {
       if (filteredSlugs.has(story.slug)) {
-        if (!mapInstanceRef.current.hasLayer(marker)) {
-          marker.addTo(mapInstanceRef.current);
+        if (!readyMap.hasLayer(marker)) {
+          marker.addTo(readyMap);
         }
       } else {
-        if (mapInstanceRef.current.hasLayer(marker)) {
-          mapInstanceRef.current.removeLayer(marker);
+        if (readyMap.hasLayer(marker)) {
+          readyMap.removeLayer(marker);
         }
       }
     });
-  }, [filteredStories]);
+  }, [filteredStories, readyMap]);
 
   const handleCountrySelect = country => {
     if (selectedCountry === country) {
