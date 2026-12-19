@@ -15,11 +15,6 @@ const allImages = import.meta.glob(
   },
 );
 
-const quoteImage = import.meta.glob('../user-story/**/quote.png', {
-  eager: true,
-  import: 'default',
-});
-
 const slugFromPath = path =>
   path.replace('../user-story/', '').replace('/index.yaml', '');
 
@@ -74,9 +69,11 @@ const getStoryImage = (slug, yamlImageFilename) => {
   return entry.length > 0 ? entry[0][1] : null;
 };
 
-const getQuoteImage = slug => {
-  const key = `../user-story/${slug}/quote.png`;
-  return quoteImage[key] ?? null;  
+const getQuoteImage = (slug, image) => {
+  if (image?.startsWith('/')) return image;
+  const filename = (image || 'quote.png').replace(/^\.\//, '');
+  const key = `../user-story/${slug}/${filename}`;
+  return allImages[key] ?? null;
 };
 
 export const loadStoryData = async slug => {
@@ -110,7 +107,7 @@ export const loadStoryData = async slug => {
     },
     quotes: data.quotes ?? [],
     image: getStoryImage(slug, data.image ?? null),
-    quoteImage: getQuoteImage(slug),
+    quoteImage: getQuoteImage(slug, data.quotes?.[0]?.image),
   };
 };
 
