@@ -1,6 +1,13 @@
 # Jenkins User Stories
 
-This is a platform that showcases real-world success stories from organizations and teams using Jenkins. It highlights how Jenkins is used for CI/CD, automation, scalability, and software delivery across different industries, helping the community learn from practical use cases and engineering experiences.
+Previously known as Jenkins is the way. This is a platform that showcases real-world success stories from organizations and teams using Jenkins. It highlights how Jenkins is used for CI/CD, automation, scalability, and software delivery across different industries, helping the community learn from practical use cases and engineering experiences.
+
+## Development Setup
+
+### System Requirements
+
+- Requires Node.js (see .tool-versions for the exact version; CI uses the version from packer-images agents)
+- npm (Node Package Manager)
 
 ## Getting Started
 
