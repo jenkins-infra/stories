@@ -1,9 +1,9 @@
 import { useLoaderData } from 'react-router';
 import React from 'react';
-import Fuse from 'fuse.js';
 import UserStoryCard from '../../components/user-story-card/UserStoryCard.jsx';
 import jenkinsButler from '../../assets/Images/jenkins.svg';
 import { loadAllStoriesRouteData } from '../../utils/storyload.js';
+import { createStorySearch } from '../../utils/storySearch.js';
 import './All.css';
 
 export const loader = loadAllStoriesRouteData;
@@ -48,16 +48,7 @@ const AllPage = () => {
       return null;
     }
 
-    return new Fuse(stories, {
-      keys: [
-        { name: 'title', weight: 0.55 },
-        { name: 'tag_line', weight: 0.25 },
-        { name: 'body_content.paragraphs', weight: 0.2 },
-      ],
-      threshold: 0.2,
-      ignoreLocation: true,
-      includeScore: false,
-    });
+    return createStorySearch(stories);
   }, [stories]);
 
   const trimmedQuery = searchQuery.trim();
