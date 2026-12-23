@@ -1,6 +1,7 @@
 import { remark } from 'remark';
 import html from 'remark-html';
 import jsYaml from 'js-yaml';
+import { markdownToText } from './markdownToText.js';
 
 const storyFiles = import.meta.glob('../user-story/**/index.yaml', {
   query: '?raw',
@@ -114,6 +115,9 @@ export const loadStoryData = async slug => {
 const loadCardSlim = async slug => {
   const raw = await getStoryRaw(slug);
   const data = jsYaml.load(raw) ?? {};
+  const paragraphs = Array.isArray(data.body_content?.paragraphs)
+    ? data.body_content.paragraphs
+    : [];
 
   return {
     slug,
@@ -122,10 +126,9 @@ const loadCardSlim = async slug => {
     tag_line: data.tag_line ?? '',
     body_content: {
       ...(data.body_content ?? {}),
-      paragraphs: Array.isArray(data.body_content?.paragraphs)
-        ? await Promise.all(data.body_content.paragraphs.map(mdToHtml))
-        : [],
+      paragraphs: await Promise.all(paragraphs.map(mdToHtml)),
     },
+    search_text: paragraphs.map(markdownToText),
     image: getStoryImage(slug, data.image ?? null),
   };
 };
